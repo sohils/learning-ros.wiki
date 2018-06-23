@@ -26,5 +26,13 @@ Questions to ask yourself when you are about to run a node:
 1. Do you have the correct workspace sourced?
 `source {workspace_name}/devel/setup.bash`
 2. Is the script executable?
-`chmod u+x {node_code}.py
+`chmod u+x {node_code}.py`
 
+Finally you can run the node by
+```
+user@hostname$ rosrun {package_name} {node_code}.py
+```
+> TODO: 
+> 1. Can we think of a script that will auto source the current workspace newly to capture any change?
+> 2. If a python script is not executable, can we create a hook to automatically do that?
+## Adding custom `msg` types
