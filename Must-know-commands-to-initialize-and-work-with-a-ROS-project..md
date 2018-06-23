@@ -16,3 +16,10 @@ user@hostname$ source devel/setup.bash
 ```
 Thats it! You have your own workspace. Now you can put all your source code within the `src/` folder.
 > TODO: Create a bash alias to automate this entire process with possible parameters: workspace_name and directory.
+
+## Running the ROS-Core
+Open a new terminal tab and run this command:
+```
+user@hostname$ roscore
+```
+
