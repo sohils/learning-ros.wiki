@@ -1,0 +1,47 @@
+# ROS msg
+
+## Creating custom `msg`
+1. A new message type is always defined in the `msg/` folder of a package.
+2. The file has the `.msg` extension.
+3. Ensure the package is [setup](#msg-setup) to be able to compile these new messages.
+3. It is required to run `catkin_make` after making an modification to the `msg` to ensure the message type is available for use.
+
+## <a name="msg-setup"></a>Package setup for creating custom `msg` types.
+1. Add the following lines to `package.xml` of your package:
+```
+<build_depend>message_generation</build_depend>
+<exec_depend>message_runtime</exec_depend>
+```
+> If you are using V1.0 of `package` then you will have to use `<run_depend>` instead of `<exec_depend>`
+2. In `CMakeLists.txt` make the following changes:
+    * Tell catkin to find the `message_generation` package.
+    ```
+    find_package(catkin REQUIRED COMPONENTS
+        roscpp
+        rospy
+        std_msgs
+        message_generation   # Add message_generation here, after the other packages
+    )
+    ```
+    * Tell catkin we will use messages at runtime
+    ```
+    catkin_package(
+        CATKIN_DEPENDS message_runtime   # This will not be the only thing here
+    )
+    ```
+    * Tell catkin while message files we want to compile
+    ```
+    add_message_files(
+        FILES
+        {MessageFileName}.msg
+    )
+    ```
+    * Uncomment `generate_messages`
+    ```
+    generate_messages(
+        DEPENDENCIES
+        std_msgs
+    )
+    ```
+
+As always, do not forget to run `catkin_make` in the workspace source folder.
