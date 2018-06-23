@@ -1,3 +1,4 @@
+## Initializing a workspace 
 Firstly, you need to initialize a workspace and a source folder under it.
 ```
 user@hostname$ mkdir -p {workspace_name}/src 
@@ -14,3 +15,4 @@ You need to now configure your system to use this workspace
 user@hostname$ source devel/setup.bash
 ```
 Thats it! You have your own workspace. Now you can put all your source code within the `src/` folder.
+> TODO: Create a bash alias to automate this entire process with possible parameters: workspace_name and directory.
