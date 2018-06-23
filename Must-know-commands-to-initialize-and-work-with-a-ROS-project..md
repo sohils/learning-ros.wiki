@@ -1,0 +1,16 @@
+Firstly, you need to initialize a workspace and a source folder under it.
+```
+user@hostname$ mkdir -p {workspace_name}/src 
+user@hostname$ cd {workspace_name}/src
+user@hostname$ catkin_init_workspace
+```
+To create skeletal workspace files,
+```
+user@hostname$ cd {workspace_name}
+user@hostname$ catkin_make
+```
+You need to now configure your system to use this workspace
+```
+user@hostname$ source devel/setup.bash
+```
+Thats it! You have your own workspace. Now you can put all your source code within the `src/` folder.
